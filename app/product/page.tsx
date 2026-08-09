@@ -13,6 +13,10 @@ import { useProducts } from '@/hooks/useProducts'
 import { getProductById } from '@/services/products'
 import { isAuthenticated } from '@/services/auth'
 import { Product } from '@/types'
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
 
 function ProductDetails() {
   const searchParams = useSearchParams()
@@ -66,13 +70,12 @@ function ProductDetails() {
       )
   
     return [
-      
       selectedFlavorImage,
       allFlavorImage
     ].filter(Boolean) as string[]
   
   }, [product, selectedFlavor])
-  
+
   useEffect(() => {
     if (gallery.length && !gallery.includes(selectedImage)) setSelectedImage(gallery[0])
   }, [gallery, selectedImage])
@@ -103,11 +106,38 @@ function ProductDetails() {
       <div className="container-custom py-7 sm:py-10 lg:py-14">
         <Link href="/shop" className="text-sm font-semibold text-[#5b6a35] hover:text-[#4a2a22]">← Back to shop</Link>
         <section className="mt-6 grid gap-9 lg:grid-cols-[minmax(0,1.04fr)_minmax(360px,.96fr)] lg:gap-14">
-          <div className="min-w-0">
+          {/* <div className="min-w-0">
             <div className="relative flex min-h-[340px] items-center justify-center overflow-hidden border border-[#e7ddd2] bg-[#f6eedf] p-6 sm:min-h-[510px] sm:p-12">
               {selectedImage && <img src={selectedImage} alt={product.name} className="max-h-[470px] w-full object-contain mix-blend-multiply" />}
             </div>
             {gallery.length > 1 && <div className="mt-4 flex gap-3 overflow-x-auto pb-1">{gallery.map((image, index) => <button key={image} type="button" onClick={() => setSelectedImage(image)} aria-label={`View image ${index + 1}`} className={`h-20 w-20 shrink-0 border bg-white p-1.5 transition sm:h-24 sm:w-24 ${selectedImage === image ? 'border-[#4a2a22] ring-2 ring-[#eba11d]' : 'border-[#e7ddd2] hover:border-[#5b6a35]'}`}><img src={image} alt="" className="h-full w-full object-contain mix-blend-multiply" /></button>)}</div>}
+          </div> */}
+          <div className="min-w-0">
+            <div className="overflow-hidden rounded-2xl border border-[#e7ddd2] bg-[#f6eedf]">
+              <Swiper
+                modules={[Pagination]}
+                pagination={{
+                  clickable: true,
+                }}
+                spaceBetween={10}
+                className="productSwiper"
+                onSlideChange={(swiper) => {
+                  setSelectedImage(gallery[swiper.activeIndex]);
+                }}
+              >
+                {gallery.map((image, index) => (
+                  <SwiperSlide key={index}>
+                    <div className="flex min-h-[340px] sm:min-h-[520px] items-center justify-center p-8">
+                      <img
+                        src={image}
+                        alt={`${product.name}-${index}`}
+                        className="max-h-[460px] w-full object-contain mix-blend-multiply"
+                      />
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </div>
           </div>
           <div className="lg:pt-3">
             <p className="inline-flex bg-[#eef0e7] px-3 py-1 text-xs font-bold uppercase tracking-[.13em] text-[#3e6b45]">{product.category}</p>

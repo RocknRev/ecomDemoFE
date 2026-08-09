@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
-import { ChevronDown, Heart, LogOut, Menu, Search, ShoppingBag, User as UserIcon, X } from 'lucide-react'
+import { Home, ChevronDown, Heart, LogOut, Menu, Search, ShoppingBag, User as UserIcon, X } from 'lucide-react'
 import { useCart } from '@/hooks/useCart'
 import { useWishlist } from '@/hooks/useWishlist'
 import { getAuthToken, getCurrentUser, logout } from '@/services/auth'
@@ -47,6 +47,9 @@ export const Header = () => {
             <Image src="/images/logo.png" alt="Hangrow" width={180} height={50} priority className="h-14 w-auto" />
           </Link>
           <nav className="hidden items-center gap-7 lg:flex">
+            <Link href="/" className={"flex items-center gap-1 text-sm font-semibold tracking-wide transition hover:text-[#eba11d]" }>
+              <Home size={20} />Home
+            </Link>
             {navItems.map((item, index) => (
               <Link key={`${item.label}-${index}`} href={item.href} className={`flex items-center gap-1 text-sm font-semibold tracking-wide transition hover:text-[#eba11d] ${pathname === item.href && index === 0 ? 'text-[#eba11d]' : ''}`}>
                 {item.label}{index < 2 && <ChevronDown size={14} />}

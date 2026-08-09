@@ -6,6 +6,10 @@ import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { useCart } from '@/hooks/useCart'
 import { Trash2, ArrowLeft, ShoppingCart } from 'lucide-react'
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
 
 export default function CartPage() {
   const { items, removeItem, updateQuantity, subtotal, tax, shipping, total } = useCart()
@@ -63,12 +67,24 @@ export default function CartPage() {
                     className="flex gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200"
                   >
                     {/* Image placeholder */}
-                    <div className="w-24 h-24 bg-white rounded border border-gray-200 flex items-center justify-center flex-shrink-0 overflow-hidden">
-                      <img
-                        src={item.image || item.product.image}
-                        alt={item.product.name}
-                        className="w-full h-full object-contain"
-                      />
+                    <div className="w-28 h-28 rounded-lg overflow-hidden bg-white border">
+                      <Swiper
+                        modules={[Pagination]}
+                        pagination={{ clickable: true }}
+                        className="h-full"
+                      >
+                        {(item.product.images ?? [
+                          item.image || item.product.image,
+                        ]).map((image: string, index: number) => (
+                          <SwiperSlide key={index}>
+                            <img
+                              src={image}
+                              alt={`${item.product.name}-${index}`}
+                              className="w-full h-full object-contain"
+                            />
+                          </SwiperSlide>
+                        ))}
+                      </Swiper>
                     </div>
 
                     {/* Details */}
