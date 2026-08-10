@@ -22,23 +22,23 @@ export default function Home() {
     <Header />
     <main>
       <section className="border-b border-[#e7ddd2] bg-[#f6eedf]">
-        <div className="container-custom grid min-h-[520px] items-center gap-8 py-12 md:grid-cols-2 md:py-16">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .4 }} className="max-w-xl">
+        <div className="container-custom grid min-h-[460px] items-center gap-8 py-12 md:grid-cols-2 md:py-12">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .4 }} className="max-w-xl pt-4 md:pt-6">
             <p className="section-eyebrow mb-4">Everyday snacks, thoughtfully chosen</p>
             <h1 className="text-4xl font-extrabold leading-[1.06] tracking-[-.05em] text-[#2f1b16] sm:text-5xl lg:text-6xl">Good snacks for every good moment.</h1>
             <p className="mt-6 text-lg leading-relaxed text-[#70635e]">Discover familiar favourites and exciting new finds, delivered straight to your doorstep.</p>
             <div className="mt-8 flex flex-wrap gap-3"><Link href="/shop" className="btn-primary gap-2">Shop all snacks <ArrowRight size={17} /></Link><Link href="/about" className="btn-secondary">Why Hangrow</Link></div>
             <div className="mt-8 flex items-center gap-2 text-sm font-medium text-[#70635e]"><span className="flex text-[#eba11d]">{[...Array(5)].map((_, index) => <Star key={index} size={16} fill="currentColor" />)}</span> Loved by snackers across India</div>
           </motion.div>
-          <motion.div initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .45 }} className="relative mx-auto h-[360px] w-full max-w-[500px] overflow-hidden bg-[#e7ddd2] md:h-[440px]">
-            <div className="absolute inset-x-[10%] bottom-0 h-[62%] bg-[#d9c8b8]" />
-            <Image src="/images/handgrowthins.png" alt="Hangrow Thins snack selection" fill priority sizes="(max-width: 768px) 90vw, 45vw" className="object-contain p-8 drop-shadow-2xl" />
+          <motion.div initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .45 }} className="relative mx-auto h-[320px] w-full max-w-[500px] overflow-hidden bg-[#eadfce] md:h-[360px]">
+            <div className="absolute inset-x-[8%] bottom-0 h-[46%] bg-[#d5c1ad]" />
+            <Image src="/images/handgrowthins.png" alt="Hangrow Thins snack selection" fill priority sizes="(max-width: 768px) 90vw, 45vw" className="object-contain p-4 drop-shadow-xl" />
             <span className="absolute left-5 top-5 bg-[#4a2a22] px-3 py-2 text-xs font-bold uppercase tracking-[.12em] text-white">New arrivals</span>
           </motion.div>
         </div>
       </section>
 
-      <section className="container-custom py-14 md:py-20">
+      <section className="container-custom py-12 md:py-16">
         <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="section-eyebrow mb-3">Most loved</p><h2 className="page-title">Shop customer favourites</h2></div><Link href="/shop" className="flex items-center gap-2 text-sm font-bold text-[#4a2a22] hover:text-[#c97c08]">View all products <ArrowRight size={16} /></Link></div>
         <ProductGrid products={products.slice(0, 4)} isLoading={isLoading} />
       </section>

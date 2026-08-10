@@ -14,8 +14,9 @@ import { getProductById } from '@/services/products'
 import { isAuthenticated } from '@/services/auth'
 import { Product } from '@/types'
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
+import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
+import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 function ProductDetails() {
@@ -115,7 +116,8 @@ function ProductDetails() {
           <div className="min-w-0">
             <div className="overflow-hidden rounded-2xl border border-[#e7ddd2] bg-[#f6eedf]">
               <Swiper
-                modules={[Pagination]}
+                modules={[Navigation, Pagination]}
+                navigation
                 pagination={{
                   clickable: true,
                 }}

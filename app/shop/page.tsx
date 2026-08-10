@@ -155,7 +155,7 @@ export default function ShopPage() {
         <section className="container-custom pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Sidebar Filters */}
-            <aside className="lg:col-span-1">
+            <aside className="lg:col-span-1 hidden">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
